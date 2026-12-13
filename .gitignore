@@ -68,6 +68,11 @@ dmypy.json
 *.sqlite3
 *.log
 
+# Uploaded patient documents (keep out of version control)
+uploads/
+**/uploads/
+uploaded_reports/
+
 # IDE & OS files
 .vscode/
 .idea/
