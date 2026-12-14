@@ -1,10 +1,14 @@
-import fitz
+
+import pymupdf
 from PIL import Image
 import pytesseract
 
-def extract_pdf_text(file_path):
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
-    document = fitz.open(file_path)
+
+
+def extract_pdf_text(file_path):
+    document = pymupdf.open(file_path)
     extracted_text = ""
 
     for page in document:
@@ -13,8 +17,8 @@ def extract_pdf_text(file_path):
     document.close()
     return extracted_text
 
+
 def extract_image_text(file_path):
     image = Image.open(file_path)
-    extracted_text = pytesseract.iamge_to_string(image)
-
+    extracted_text = pytesseract.image_to_string(image)
     return extracted_text
